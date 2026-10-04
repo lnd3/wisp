@@ -48,3 +48,4 @@ Format: `YYYY-MM-DD | ID | old_status → new_status | note`
 2026-10-02 | P001 | IN_PROGRESS → IN_PROGRESS | Deferred: product image-shipping rollout, Issues-log persistence, D002 leftovers; bh2 stale images already gone (60%)
 2026-10-04 | A001 | NEW → IDEA | Filed from a real EphemNet-reported incident: uptime-wisp (on lanhost) has no way to tell its own connectivity is degraded apart from its targets being down, risking false-negative mass alerts on a shared flaky uplink (ISP)
 2026-10-04 | A001 | IDEA → IN_PROGRESS | Cause corrected (lanhost's own uplink dropped; 38 alerts); connectivity gate + alert grouping built in uptime-wisp
+2026-10-04 | A001 | IN_PROGRESS → DONE | Gate deployed to lanhost; live 2.5-min disconnect test: zero alerts
