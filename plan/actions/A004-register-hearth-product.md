@@ -1,7 +1,7 @@
 ---
 id: A004
 title: Register hearth as a wisp product (from inbox I002)
-status: IDEA
+status: IN_PROGRESS
 project: P001
 created: 2026-11-28
 updated: 2026-11-28
@@ -42,8 +42,8 @@ Caveats for hearth/superplan:
 ## Tasks
 
 ### Registration (needs the user's go-ahead: shared bh2 state, wisp restart)
-- [ ] Generate the token where the user can hand it to cinder (never into a plan file)
-- [ ] `register hearth` via merge-only `deploy/ops.sh`; confirm with `registry`
+- [x] Generate the token where the user can hand it to cinder (never into a plan file)
+- [x] `register hearth` via merge-only `deploy/ops.sh`; confirm with `registry`
 - [ ] User puts it in bh3's cinder `deploy/.env` as `HEARTH_WISP_TOKEN`
 - [ ] First hearth batch accepted (ingest status table)
 
@@ -58,3 +58,8 @@ Caveats for hearth/superplan:
 
 2026-11-28 — Created from I002. All three checks done against the code;
 registration waits for the user's go-ahead.
+
+2026-11-28 — User go-ahead. Token generated on the dev machine (0600 file
+outside the repo, handed to the user); `register hearth` merged on bh2
+(8 products now, backup `products-20261128T194405Z.json`), wisp restarted
+and serving. Waiting on the token in bh3's cinder `.env` and a first batch.

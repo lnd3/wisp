@@ -55,3 +55,4 @@ Format: `YYYY-MM-DD | ID | old_status → new_status | note`
 2026-10-23 | A003 | DONE → DONE | Correction: ntfy alert topic was public in plan files since 2026-10-01; removed from the tree, rotation offered to the user
 2026-11-28 | I002 | NEW → DONE | superplan steering: register hearth as its own product; read and acted on in A004
 2026-11-28 | A004 | NEW → IDEA | Register hearth; bot filter and per-page daily uniques checked OK; registration waits for the user's go-ahead
+2026-11-28 | A004 | IDEA → IN_PROGRESS | hearth registered on bh2 (merge-only ops.sh, wisp restarted); token handed to the user for cinder's bh3 .env
