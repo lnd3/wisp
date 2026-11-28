@@ -52,7 +52,7 @@ Caveats for hearth/superplan:
 - [ ] A per-day chart of one page key's uniques (for `/active/<platform>`)
 
 ### Reply
-- [ ] Report back to superplan's `plan/inbox/` (checks, caveats, done)
+- [x] Report back to superplan's `plan/inbox/` (checks, caveats, done) — superplan I003
 
 ## Log
 
@@ -63,3 +63,4 @@ registration waits for the user's go-ahead.
 outside the repo, handed to the user); `register hearth` merged on bh2
 (8 products now, backup `products-20261128T194405Z.json`), wisp restarted
 and serving. Waiting on the token in bh3's cinder `.env` and a first batch.
+2026-11-28 — Reply sent: superplan `plan/inbox/I003` (superplan commit 76ed18d).

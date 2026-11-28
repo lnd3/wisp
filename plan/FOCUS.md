@@ -66,7 +66,7 @@
   catalog server on bh3 reports through `hook`, as its own product.
   Registered on bh2 2026-11-28 (8 products). Next: the user puts the
   token in cinder's bh3 `.env` (`HEARTH_WISP_TOKEN`); confirm a first
-  batch; reply to superplan. Optional: dashboard shows only 10 download
+  batch (reply already sent: superplan I003). Optional: dashboard shows only 10 download
   keys (hearth has up to 42), and has no per-day chart for one page key.
 - **ntfy topic rotation (user's call):** the alert topic was public in
   plan files since 2026-10-01 (A003 correction). It's removed from the
