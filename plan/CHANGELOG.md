@@ -53,3 +53,5 @@ Format: `YYYY-MM-DD | ID | old_status → new_status | note`
 2026-10-22 | A002 | IN_PROGRESS → DONE | Deployed: wisp (bh2), health-wisp (bh2/bh3/lanhost), uptime-wisp (lanhost) all verified go1.26.10
 2026-10-22 | A003 | NEW → DONE | Sensitive-information audit: gitleaks + history grep clean; author email, server IPs, ops detail public but accepted by user
 2026-10-23 | A003 | DONE → DONE | Correction: ntfy alert topic was public in plan files since 2026-10-01; removed from the tree, rotation offered to the user
+2026-11-28 | I002 | NEW → DONE | superplan steering: register hearth as its own product; read and acted on in A004
+2026-11-28 | A004 | NEW → IDEA | Register hearth; bot filter and per-page daily uniques checked OK; registration waits for the user's go-ahead

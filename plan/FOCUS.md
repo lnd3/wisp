@@ -62,6 +62,12 @@
 
 ## Next
 
+- **Register `hearth` (A004, from superplan via I002):** hearth's
+  catalog server on bh3 reports through `hook`, as its own product.
+  Checks done; waiting for the user's go-ahead to `register hearth` on
+  bh2, hand the token to cinder's bh3 `.env` (`HEARTH_WISP_TOKEN`),
+  then reply to superplan. Optional: dashboard shows only 10 download
+  keys (hearth has up to 42), and has no per-day chart for one page key.
 - **ntfy topic rotation (user's call):** the alert topic was public in
   plan files since 2026-10-01 (A003 correction). It's removed from the
   tree but stays in history. A new topic means the user re-subscribes
