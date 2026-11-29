@@ -52,7 +52,12 @@
 
 ## Blocked
 
-- Nothing blocking.
+- **A006: uptime-wisp's "offgrid devices" check is red on purpose.**
+  The Orion DC-DC charger was disconnected on purpose (2026-11-12), so
+  offgrid's `/api/health` answers 503. Unblocks when offgrid ships a
+  per-device disable flag (offgrid I006) and the Orion is disabled.
+  Until then a real battery or MPPT outage is hidden behind this red
+  check.
 - **Deferred:** the uptime-wisp heartbeat (the user checks the status
   page personally). `heartbeat.url` is ready if that changes. Night-time
   connectivity drops on lanhost are the user cutting the internet,

@@ -57,3 +57,4 @@ Format: `YYYY-MM-DD | ID | old_status → new_status | note`
 2026-11-28 | A004 | NEW → IDEA | Register hearth; bot filter and per-page daily uniques checked OK; registration waits for the user's go-ahead
 2026-11-28 | A004 | IDEA → IN_PROGRESS | hearth registered on bh2 (merge-only ops.sh, wisp restarted); token handed to the user for cinder's bh3 .env
 2026-11-29 | A005 | NEW → DONE | uptime-wisp now checks notevault.cinderapps.org and hearth.cinderapps.org (19 checks, reloaded live)
+2026-11-29 | A006 | NEW → BLOCKED | "offgrid devices" check red because the Orion is disconnected on purpose; user wants it disabled, not removed; offgrid has no disable flag, so it was requested via offgrid I006
