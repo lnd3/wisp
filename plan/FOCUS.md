@@ -62,9 +62,9 @@
 
 ## Next
 
-- **A007, more download keys on the dashboard:** built and tested
-  (14fef31); deploy to bh2 waits for the user's approval. Still open as
-  an option: a day-by-day chart for one page key (`/active/<platform>`).
+- **Optional (user's call):** a day-by-day chart for one page key
+  (hearth's `/active/<platform>`), and middle-truncated bar labels so
+  hearth's keys are readable without hovering.
 - **ntfy topic rotation (user's call):** the alert topic was public in
   plan files since 2026-10-01 (A003 correction). It's removed from the
   tree but stays in history. A new topic means the user re-subscribes

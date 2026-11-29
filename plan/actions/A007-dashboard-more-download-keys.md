@@ -1,7 +1,7 @@
 ---
 id: A007
 title: Dashboard shows more than 10 page/download keys (hearth has up to 42 downloads)
-status: IN_PROGRESS
+status: DONE
 project: P001
 created: 2026-11-29
 updated: 2026-11-29
@@ -24,7 +24,7 @@ unchanged.
 - [x] `listN` for page/download lists, closed days and the live view
 - [x] `barList` splits into the visible rows and `More`; template toggle
 - [x] Tests; render check on desktop and mobile
-- [ ] Deploy to bh2; check hearth's card
+- [x] Deploy to bh2; check hearth's card
 
 ## Log
 
@@ -37,3 +37,6 @@ rendering: bar labels are cut from the end, so hearth's keys lose the
 distinguishing part (`/direct/cindertun…`); the full key is in the
 hover/tap tooltip. Left as it is. The deploy to bh2 waits for the user's
 approval.
+2026-11-29 — Done. The user deployed (footer f73dad1). Live: All products ·
+90 days has 11 download keys → "Show 1 more". hearth itself has only
+3–4 download keys so far, so its card shows no toggle yet.
