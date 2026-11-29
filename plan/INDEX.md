@@ -1,6 +1,6 @@
 # wisp Plan Index
 
-*Last updated: 2026-11-29 16:38:51 UTC*
+*Last updated: 2026-11-29 16:42:10 UTC*
 
 Status: `IDEA` · `PLANNING` · `IN_PROGRESS` · `BLOCKED` · `DONE` · `DEFERRED` · `CANCELLED`
 
@@ -46,7 +46,7 @@ Status: `IDEA` · `PLANNING` · `IN_PROGRESS` · `BLOCKED` · `DONE` · `DEFERRE
 | [A001](actions/A001-uptime-prober-connectivity-self-check.md) | uptime-wisp should verify its own connectivity before declaring a target down | DONE | — | TBD |
 | [A002](actions/A002-go-toolchain-security-bump.md) | Go toolchain security bump — build everything with go1.26.10 | DONE | — | TBD |
 | [A003](actions/A003-sensitive-information-audit.md) | Sensitive-information audit of the public repo | DONE | — | TBD |
-| [A004](actions/A004-register-hearth-product.md) | Register hearth as a wisp product (from inbox I002) | IN_PROGRESS | — | TBD |
+| [A004](actions/A004-register-hearth-product.md) | Register hearth as a wisp product (from inbox I002) | DONE | — | TBD |
 | [A005](actions/A005-uptime-checks-notevault-hearth.md) | uptime-wisp checks for notevault.cinderapps.org and hearth.cinderapps.org | DONE | — | TBD |
 | [A006](actions/A006-offgrid-devices-check-red-orion.md) | "offgrid devices" uptime check red since 2026-11-12: the Orion is disconnected on purpose | DONE | — | TBD |
 

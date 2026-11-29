@@ -59,3 +59,4 @@ Format: `YYYY-MM-DD | ID | old_status → new_status | note`
 2026-11-29 | A005 | NEW → DONE | uptime-wisp now checks notevault.cinderapps.org and hearth.cinderapps.org (19 checks, reloaded live)
 2026-11-29 | A006 | NEW → BLOCKED | "offgrid devices" check red because the Orion is disconnected on purpose; user wants it disabled, not removed; offgrid has no disable flag, so it was requested via offgrid I006
 2026-11-29 | A006 | BLOCKED → DONE | offgrid shipped a per-device disable flag (offgrid 35c3b51); Orion disabled; "offgrid devices" check green
+2026-11-29 | A004 | IN_PROGRESS → DONE | hearth reporting live (token in cinder's bh3 .env); optional dashboard tasks left as a follow-up

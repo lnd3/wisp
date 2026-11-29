@@ -62,12 +62,9 @@
 
 ## Next
 
-- **Register `hearth` (A004, from superplan via I002):** hearth's
-  catalog server on bh3 reports through `hook`, as its own product.
-  Registered on bh2 2026-11-28 (8 products). Next: the user puts the
-  token in cinder's bh3 `.env` (`HEARTH_WISP_TOKEN`); confirm a first
-  batch (reply already sent: superplan I003). Optional: dashboard shows only 10 download
-  keys (hearth has up to 42), and has no per-day chart for one page key.
+- **Optional dashboard work for hearth (A004 follow-up, user's call):**
+  only the top 10 download keys show (hearth has up to 42), and no
+  chart shows one page key's uniques day by day (`/active/<platform>`).
 - **ntfy topic rotation (user's call):** the alert topic was public in
   plan files since 2026-10-01 (A003 correction). It's removed from the
   tree but stays in history. A new topic means the user re-subscribes

@@ -1,7 +1,7 @@
 ---
 id: A004
 title: Register hearth as a wisp product (from inbox I002)
-status: IN_PROGRESS
+status: DONE
 project: P001
 created: 2026-11-28
 updated: 2026-11-28
@@ -44,10 +44,10 @@ Caveats for hearth/superplan:
 ### Registration (needs the user's go-ahead: shared bh2 state, wisp restart)
 - [x] Generate the token where the user can hand it to cinder (never into a plan file)
 - [x] `register hearth` via merge-only `deploy/ops.sh`; confirm with `registry`
-- [ ] User puts it in bh3's cinder `deploy/.env` as `HEARTH_WISP_TOKEN`
-- [ ] First hearth batch accepted (ingest status table)
+- [x] User puts it in bh3's cinder `deploy/.env` as `HEARTH_WISP_TOKEN`
+- [x] First hearth batch accepted (ingest status table)
 
-### Dashboard (optional, user's call)
+### Dashboard (optional, user's call; deferred, not part of DONE)
 - [ ] Show more than 10 download keys, or group them by prefix
 - [ ] A per-day chart of one page key's uniques (for `/active/<platform>`)
 
@@ -64,3 +64,7 @@ outside the repo, handed to the user); `register hearth` merged on bh2
 (8 products now, backup `products-20261128T194405Z.json`), wisp restarted
 and serving. Waiting on the token in bh3's cinder `.env` and a first batch.
 2026-11-28 — Reply sent: superplan `plan/inbox/I003` (superplan commit 76ed18d).
+2026-11-29 — Done. The token is in cinder's bh3 `.env`, and hearth reports:
+the dashboard shows `/active/windows-*`, `/install/hearth`,
+`/update/{hearth,notevault}`, last batch 15:40 UTC. The two dashboard
+tasks stay open as an optional follow-up (FOCUS Next).
