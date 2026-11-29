@@ -131,8 +131,16 @@ type barList struct {
 	Title, Subtitle string
 	CountLabel      string
 	ShowVisitorDays bool
-	UniqueUnit      string // "visitor-days" (over a range) or "visitors" (one day)
-	Rows            []barRow
+	UniqueUnit      string   // "visitor-days" (over a range) or "visitors" (one day)
+	Rows            []barRow // the first topN, always shown
+	More            []barRow // the rest, behind a "Show N more" toggle
+}
+
+// barCtx is one bar row with its list's labels, for the "bar" template.
+type barCtx struct {
+	Row              barRow
+	Show             bool
+	Unit, UniqueUnit string
 }
 
 func newBarList(title, subtitle, countLabel string, items []stats.RangeItem, showVisitorDays bool) barList {
@@ -152,6 +160,9 @@ func newBarList(title, subtitle, countLabel string, items []stats.RangeItem, sho
 			Label: it.Label, Short: truncate(it.Label, 48),
 			Count: comma(it.Count), VisitorDays: comma(it.VisitorDays), Pct: pct,
 		})
+	}
+	if len(b.Rows) > topN {
+		b.Rows, b.More = b.Rows[:topN], b.Rows[topN:]
 	}
 	return b
 }

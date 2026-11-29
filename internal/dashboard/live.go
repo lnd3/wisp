@@ -121,7 +121,7 @@ func (h *Handler) buildToday(ctx context.Context, v *view, product string, regis
 				out = append(out, stats.RangeItem{Label: p.PageKey, Count: p.Hits, VisitorDays: p.Uniques})
 			}
 		}
-		return topItems(out)
+		return topItems(out, listN)
 	}
 	var refs []stats.RangeItem
 	for _, r := range sum.Referrers {
@@ -134,11 +134,11 @@ func (h *Handler) buildToday(ctx context.Context, v *view, product string, regis
 				out = append(out, stats.RangeItem{Label: a.Value, Count: a.Uniques, VisitorDays: a.Uniques})
 			}
 		}
-		return topItems(out)[:min(agentN, len(out))]
+		return topItems(out, agentN)
 	}
 	t.TopPages = withUnit(newBarList("Top pages", "Views, and visitors per page", "views", pages("view"), true), "visitors")
 	t.Downloads = withUnit(newBarList("Downloads", "Downloads, and visitors per file", "downloads", pages("download"), true), "visitors")
-	t.Referrers = withUnit(newBarList("Referrers", "Visits arriving from another site (host only)", "visits", topItems(refs), true), "visitors")
+	t.Referrers = withUnit(newBarList("Referrers", "Visits arriving from another site (host only)", "visits", topItems(refs, topN), true), "visitors")
 	t.Browsers = newBarList("Browsers", "Visitors", "visitors", agents("browser"), false)
 	t.OSes = newBarList("Operating systems", "Visitors", "visitors", agents("os"), false)
 	t.Devices = newBarList("Devices", "Visitors", "visitors", agents("device"), false)
@@ -221,15 +221,15 @@ func mergeDays(parts []*stats.Day) *stats.Day {
 	return out
 }
 
-// topItems sorts by count descending (then label) and keeps topN.
-func topItems(items []stats.RangeItem) []stats.RangeItem {
+// topItems sorts by count descending (then label) and keeps the first n.
+func topItems(items []stats.RangeItem, n int) []stats.RangeItem {
 	sort.Slice(items, func(i, j int) bool {
 		if items[i].Count != items[j].Count {
 			return items[i].Count > items[j].Count
 		}
 		return items[i].Label < items[j].Label
 	})
-	return items[:min(topN, len(items))]
+	return items[:min(n, len(items))]
 }
 
 func withUnit(b barList, unit string) barList {

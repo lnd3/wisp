@@ -175,17 +175,27 @@
   <h2>{{.Title}}</h2>
   <p class="sub">{{.Subtitle}}</p>
   {{if .Rows}}
+  {{$show := .ShowVisitorDays}}{{$unit := .CountLabel}}{{$uu := .UniqueUnit}}
   <ol class="bars">
-    {{$show := .ShowVisitorDays}}{{$unit := .CountLabel}}{{$uu := .UniqueUnit}}
-    {{range .Rows}}
-    <li tabindex="0" data-value="{{.Count}} {{$unit}}" data-label="{{if $show}}{{.VisitorDays}} {{$uu}} · {{end}}{{.Label}}">
-      <span class="bar-label" title="{{.Label}}">{{.Short}}</span>
-      <span class="bar-track"><span class="bar-fill" style="width: {{pct .Pct}}%"></span><span class="bar-value">{{.Count}}</span></span>
-    </li>
-    {{end}}
+    {{range .Rows}}{{template "bar" (barCtx . $show $unit $uu)}}{{end}}
   </ol>
+  {{if .More}}
+  <details class="more">
+    <summary>Show {{len .More}} more</summary>
+    <ol class="bars">
+      {{range .More}}{{template "bar" (barCtx . $show $unit $uu)}}{{end}}
+    </ol>
+  </details>
+  {{end}}
   {{else}}<p class="none">Nothing in this range.</p>{{end}}
 </section>
+{{end}}
+
+{{define "bar"}}
+<li tabindex="0" data-value="{{.Row.Count}} {{.Unit}}" data-label="{{if .Show}}{{.Row.VisitorDays}} {{.UniqueUnit}} · {{end}}{{.Row.Label}}">
+  <span class="bar-label" title="{{.Row.Label}}">{{.Row.Short}}</span>
+  <span class="bar-track"><span class="bar-fill" style="width: {{pct .Row.Pct}}%"></span><span class="bar-value">{{.Row.Count}}</span></span>
+</li>
 {{end}}
 
 {{define "columns"}}

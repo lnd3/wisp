@@ -2,6 +2,7 @@ package dashboard
 
 import (
 	"context"
+	"fmt"
 	"io"
 	"net/http"
 	"net/http/httptest"
@@ -249,5 +250,30 @@ func TestLastDayView(t *testing.T) {
 	// Old-style links keep working: a bare ?days=N means that range.
 	if _, _, old := get(t, srv, "/dashboard/?days=7"); !strings.Contains(old, `aria-current="page">Last 7 days<`) {
 		t.Error("?days=7 should open Last 7 days")
+	}
+}
+
+// Long download lists (hearth has up to 42 keys) show the first topN and
+// keep the rest behind a toggle, capped at listN.
+func TestLongListsFoldExtraRows(t *testing.T) {
+	var pages []stats.Page
+	for i := 0; i < listN+5; i++ {
+		pages = append(pages, stats.Page{Kind: "download", PageKey: fmt.Sprintf("/direct/p/%02d", i), Hits: 100 - i, Uniques: 1})
+	}
+	srv := server(t, day("hearth", "2026-10-01", 3, pages...))
+	_, _, body := get(t, srv, "/dashboard/?product=hearth&view=history&days=1")
+	if want := fmt.Sprintf("Show %d more", listN-topN); !strings.Contains(body, want) {
+		t.Errorf("page lacks %q", want)
+	}
+	if !strings.Contains(body, "/direct/p/00") || !strings.Contains(body, fmt.Sprintf("/direct/p/%02d", listN-1)) {
+		t.Error("expected the first and the listN-th key")
+	}
+	if strings.Contains(body, fmt.Sprintf("/direct/p/%02d", listN)) {
+		t.Error("keys beyond listN should not be loaded")
+	}
+	// Short lists get no toggle.
+	srv = server(t, day("hearth", "2026-10-01", 3, pages[:topN]...))
+	if _, _, body := get(t, srv, "/dashboard/?product=hearth&view=history&days=1"); strings.Contains(body, "more</summary>") {
+		t.Error("a list of topN rows should have no toggle")
 	}
 }

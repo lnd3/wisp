@@ -42,7 +42,8 @@ var Ranges = []int{1, 3, 7, 30, 90}
 
 const (
 	defaultRange = 30
-	topN         = 10
+	topN         = 10 // rows a ranked list shows before "Show N more"
+	listN        = 50 // page and download keys loaded per list (hearth has up to 42 downloads)
 	agentN       = 6
 )
 
@@ -62,6 +63,10 @@ var Views = []string{"history", "today", "issues"}
 
 var tmpl = template.Must(template.New("page.html").Funcs(template.FuncMap{
 	"pct": func(f float64) string { return strconv.FormatFloat(f, 'f', 2, 64) },
+	// barCtx carries one row plus its list's labels into the "bar" template.
+	"barCtx": func(r barRow, show bool, unit, uniqueUnit string) barCtx {
+		return barCtx{Row: r, Show: show, Unit: unit, UniqueUnit: uniqueUnit}
+	},
 }).ParseFS(templateFS, "templates/page.html"))
 
 // Register adds the dashboard's routes to mux.
@@ -315,10 +320,10 @@ func (h *Handler) build(ctx context.Context, products []string, product string, 
 	}
 	for _, q := range []ranked{
 		{&v.TopPages, "Top pages", "Views, and visitor-days per page", "views", func() ([]stats.RangeItem, error) {
-			return h.Stats.TopPages(ctx, product, v.From, v.To, "view", topN)
+			return h.Stats.TopPages(ctx, product, v.From, v.To, "view", listN)
 		}},
 		{&v.Downloads, "Downloads", "Downloads, and visitor-days per file", "downloads", func() ([]stats.RangeItem, error) {
-			return h.Stats.TopPages(ctx, product, v.From, v.To, "download", topN)
+			return h.Stats.TopPages(ctx, product, v.From, v.To, "download", listN)
 		}},
 		{&v.Referrers, "Referrers", "Visits arriving from another site (host only)", "visits", func() ([]stats.RangeItem, error) {
 			return h.Stats.TopReferrers(ctx, product, v.From, v.To, topN)

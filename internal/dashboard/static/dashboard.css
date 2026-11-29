@@ -125,6 +125,7 @@ h2 { font-size: 14px; font-weight: 600; margin: 0; }
 .bar-track { display: flex; align-items: center; gap: 6px; min-width: 0; }
 .bar-fill { height: 16px; background: var(--series); border-radius: 0 4px 4px 0; flex: none; }
 .bar-value { color: var(--ink); font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.more summary { cursor: pointer; color: var(--ink-2); font-size: 13px; padding: 6px 4px 2px; }
 
 /* Histogram columns: <=24px wide, 4px rounded top, value on the cap. */
 .columns { display: flex; align-items: stretch; gap: 2px; height: 150px; border-bottom: 1px solid var(--axis); margin-bottom: 26px; }
