@@ -22,7 +22,7 @@
     the health/uptime deploy scripts refuse an older Go. The dev
     machine's PATH is on `~/sdk/go1.26.10` (go1.23.4 deleted).
 - **uptime-wisp is live** on lanhost (`http://lanhost.lan:8080`,
-  Basic Auth): 16 checks, alerts to ntfy (topic only in the host config).
+  Basic Auth): 19 checks (notevault and hearth added 2026-11-29, A005), alerts to ntfy (topic only in the host config).
   Edit `/opt/uptime-wisp/config/config.json`, then press "Reload config"
   or send SIGHUP.
   - **After a power cut** Docker may leave it "Exited (255)" despite

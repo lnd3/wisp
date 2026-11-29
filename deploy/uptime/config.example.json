@@ -18,6 +18,8 @@
     { "name": "cinderapps.org",      "type": "http", "url": "https://cinderapps.org/" },
     { "name": "cindernote",          "type": "http", "url": "https://noteshare.cinderapps.org/" },
     { "name": "vigil",               "type": "http", "url": "https://vigil.cinderapps.org/" },
+    { "name": "notevault",           "type": "http", "url": "https://notevault.cinderapps.org/" },
+    { "name": "hearth",              "type": "http", "url": "https://hearth.cinderapps.org/" },
 
     { "name": "eph.network",         "type": "http", "url": "https://eph.network/" },
     { "name": "agent.eph.network",   "type": "http", "url": "https://agent.eph.network/" },
