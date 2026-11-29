@@ -1,6 +1,6 @@
 # wisp Plan Index
 
-*Last updated: 2026-11-29 16:42:10 UTC*
+*Last updated: 2026-11-29 16:47:47 UTC*
 
 Status: `IDEA` · `PLANNING` · `IN_PROGRESS` · `BLOCKED` · `DONE` · `DEFERRED` · `CANCELLED`
 
@@ -49,6 +49,7 @@ Status: `IDEA` · `PLANNING` · `IN_PROGRESS` · `BLOCKED` · `DONE` · `DEFERRE
 | [A004](actions/A004-register-hearth-product.md) | Register hearth as a wisp product (from inbox I002) | DONE | — | TBD |
 | [A005](actions/A005-uptime-checks-notevault-hearth.md) | uptime-wisp checks for notevault.cinderapps.org and hearth.cinderapps.org | DONE | — | TBD |
 | [A006](actions/A006-offgrid-devices-check-red-orion.md) | "offgrid devices" uptime check red since 2026-11-12: the Orion is disconnected on purpose | DONE | — | TBD |
+| [A007](actions/A007-dashboard-more-download-keys.md) | Dashboard shows more than 10 page/download keys (hearth has up to 42 downloads) | IN_PROGRESS | — | TBD |
 
 ---
 
