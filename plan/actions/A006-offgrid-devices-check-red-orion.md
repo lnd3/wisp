@@ -1,7 +1,7 @@
 ---
 id: A006
 title: "\"offgrid devices\" uptime check red since 2026-11-12: the Orion is disconnected on purpose"
-status: BLOCKED
+status: DONE
 project: P001
 created: 2026-11-29
 updated: 2026-11-29
@@ -26,9 +26,12 @@ batteries and the solar charger.
 
 - [x] Trace the 503 to its cause (offgrid's quiet-device list)
 - [x] Ask offgrid for a per-device disable flag (offgrid I006)
-- [ ] offgrid ships it; the Orion is disabled on lanhost
-- [ ] Check goes green on uptime-wisp's status page
+- [x] offgrid ships it; the Orion is disabled on lanhost (offgrid 35c3b51)
+- [x] Check goes green on uptime-wisp's status page
 
 ## Log
 
 2026-11-29 — Created. Blocked on offgrid I006.
+2026-11-29 — Done. offgrid shipped the disable flag (35c3b51) and disabled
+the Orion. `/api/health` answers `{"OK":true,"Quiet":[]}` (200), and
+uptime-wisp shows "offgrid devices" up.
