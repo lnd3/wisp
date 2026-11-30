@@ -62,3 +62,4 @@ Format: `YYYY-MM-DD | ID | old_status → new_status | note`
 2026-11-29 | A004 | IN_PROGRESS → DONE | hearth reporting live (token in cinder's bh3 .env); optional dashboard tasks left as a follow-up
 2026-11-29 | A007 | NEW → IN_PROGRESS | Dashboard: up to 50 page/download keys, first 10 visible, rest behind a toggle (for hearth's 42 download keys)
 2026-11-29 | A007 | IN_PROGRESS → DONE | Deployed (f73dad1); 'Show N more' toggle live on long download lists
+2026-11-30 | A008 | NEW → IDEA | Referrers show IP addresses (127.0.0.1, bh2's IP, Cloudflare edges): client-sent Referer hosts, not sites; fix waits for the user's choice

@@ -1,6 +1,6 @@
 # wisp Plan Index
 
-*Last updated: 2026-11-29 16:54:37 UTC*
+*Last updated: 2026-11-30 02:17:49 UTC*
 
 Status: `IDEA` · `PLANNING` · `IN_PROGRESS` · `BLOCKED` · `DONE` · `DEFERRED` · `CANCELLED`
 
@@ -50,6 +50,7 @@ Status: `IDEA` · `PLANNING` · `IN_PROGRESS` · `BLOCKED` · `DONE` · `DEFERRE
 | [A005](actions/A005-uptime-checks-notevault-hearth.md) | uptime-wisp checks for notevault.cinderapps.org and hearth.cinderapps.org | DONE | — | TBD |
 | [A006](actions/A006-offgrid-devices-check-red-orion.md) | "offgrid devices" uptime check red since 2026-11-12: the Orion is disconnected on purpose | DONE | — | TBD |
 | [A007](actions/A007-dashboard-more-download-keys.md) | Dashboard shows more than 10 page/download keys (hearth has up to 42 downloads) | DONE | — | TBD |
+| [A008](actions/A008-ip-literal-referrers.md) | Referrers list IP addresses (127.0.0.1, bh2's public IP) as sites | IDEA | — | TBD |
 
 ---
 
