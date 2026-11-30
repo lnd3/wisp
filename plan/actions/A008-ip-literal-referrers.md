@@ -1,7 +1,7 @@
 ---
 id: A008
 title: Referrers list IP addresses (127.0.0.1, bh2's public IP) as sites
-status: IDEA
+status: IN_PROGRESS
 project: P001
 created: 2026-11-30
 updated: 2026-11-30
@@ -48,13 +48,25 @@ that address, even though it isn't the visitor's request IP.
 
 ## Tasks
 
-- [ ] User decides: drop IP-literal and localhost referrers, or count
-      them under one label
-- [ ] wisp ingest applies it (takes effect for every product at once,
+- [x] User decides: drop IP-literal and localhost referrers, or count
+      them under one label — **drop** (2026-11-30)
+- [x] wisp ingest applies it (takes effect for every product at once,
       without waiting for products to update `hook`)
-- [ ] `hook` applies it too (products pick it up on their next bump)
-- [ ] Tests; deploy; decide what to do with the 7 existing rows
+- [x] `hook` applies it too (products pick it up on their next bump)
+- [x] Tests (`TestExternalReferrer` cases, `TestAddressReferrersDropped`)
+- [x] The 7 existing rows: **kept** (user, 2026-11-30); they age out of
+      the 90-day view
+- [ ] Deploy wisp to bh2 (needs the user's approval)
 
 ## Log
 
 2026-11-30 — Created from the user's report; cause traced (see above).
+2026-11-30 — User chose: drop address referrers; keep the 7 old rows.
+Built (e986af4): exported `hook.AddressHost` (IP literal incl. IPv6 with zone,
+`localhost`, `*.localhost`); `externalReferrer` drops them, and
+ingest deletes them before validating. Found on the way: ingest's
+`hostPattern` has no `:`, so an IPv6 referrer from any hook rejected
+the whole batch with 400. Ingest now strips instead, so older hooks
+stay safe. The current Issues log (since the last restart) has no such
+rejection. Products don't need a `hook` bump: ingest applies the rule
+for everyone.

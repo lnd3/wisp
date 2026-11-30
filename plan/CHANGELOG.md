@@ -63,3 +63,4 @@ Format: `YYYY-MM-DD | ID | old_status → new_status | note`
 2026-11-29 | A007 | NEW → IN_PROGRESS | Dashboard: up to 50 page/download keys, first 10 visible, rest behind a toggle (for hearth's 42 download keys)
 2026-11-29 | A007 | IN_PROGRESS → DONE | Deployed (f73dad1); 'Show N more' toggle live on long download lists
 2026-11-30 | A008 | NEW → IDEA | Referrers show IP addresses (127.0.0.1, bh2's IP, Cloudflare edges): client-sent Referer hosts, not sites; fix waits for the user's choice
+2026-11-30 | A008 | IDEA → IN_PROGRESS | User: drop address referrers, keep old rows. Built (e986af4) in hook + ingest; also fixes IPv6 referrers rejecting whole batches. Deploy pending
