@@ -228,6 +228,14 @@ func validateVisitor(v *hook.Visitor) string {
 	if len(v.Referrers) > MaxRefsPerVisitor {
 		return "too many referrers for one visitor"
 	}
+	// Address referrers are dropped, not rejected: older hooks still send
+	// them, and an IPv6 one would otherwise fail hostPattern and lose the
+	// whole batch (A008).
+	for host := range v.Referrers {
+		if hook.AddressHost(host) {
+			delete(v.Referrers, host)
+		}
+	}
 	for host, n := range v.Referrers {
 		if !hostPattern.MatchString(host) {
 			return "invalid referrer host"

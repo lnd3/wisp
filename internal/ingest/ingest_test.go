@@ -333,3 +333,35 @@ func TestIssueFeed(t *testing.T) {
 		t.Errorf("deliveries = %+v, want 2 (accepted + duplicate)", d)
 	}
 }
+
+// Address referrers from older hooks are dropped, not rejected: the batch
+// is accepted and only site names reach staging (A008). An IPv6 one used
+// to fail hostPattern and lose the whole batch.
+func TestAddressReferrersDropped(t *testing.T) {
+	f := newFixture(t, "2026-10-01T12:00:00Z")
+	b := goodBatch()
+	b.Visitors[0].Referrers = map[string]int{"news.ycombinator.com": 1, "127.0.0.1": 2, "158.174.211.245": 1, "::1": 1, "localhost": 1}
+	if st, r := f.post(t, tokenCinder, b); st != 200 || r.Status != "ok" {
+		t.Fatalf("got %d %+v", st, r)
+	}
+	var hosts []string
+	err := f.store.Query(staging.Day{Product: "cindernote", Date: "2026-10-01"}, func(db *sql.DB) error {
+		rows, err := db.Query(`SELECT host FROM staging_ref ORDER BY host`)
+		if err != nil {
+			return err
+		}
+		defer rows.Close()
+		for rows.Next() {
+			var h string
+			rows.Scan(&h)
+			hosts = append(hosts, h)
+		}
+		return rows.Err()
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(hosts) != 1 || hosts[0] != "news.ycombinator.com" {
+		t.Errorf("staged referrers = %v, want only news.ycombinator.com", hosts)
+	}
+}

@@ -417,9 +417,27 @@ func ValidPageKey(k string) bool {
 	return true
 }
 
+// AddressHost reports whether a referrer host is an IP address or
+// localhost rather than a site name. Such referrers are dropped: they
+// name no site anyone arrived from (a local dev page, a scanner's made-up
+// Referer), and an address can be a person's own machine or home server.
+// The ingest API applies the same rule. host is lowercase, without port
+// or IPv6 brackets.
+func AddressHost(host string) bool {
+	h := strings.TrimSuffix(host, ".")
+	if h == "localhost" || strings.HasSuffix(h, ".localhost") {
+		return true
+	}
+	if i := strings.IndexByte(h, '%'); i >= 0 { // IPv6 zone
+		h = h[:i]
+	}
+	return net.ParseIP(h) != nil
+}
+
 // externalReferrer returns the lowercase host of r's Referer if it's an
 // http(s) URL on a different host than the request — only the host,
-// never the path or query, which can identify.
+// never the path or query, which can identify — and not an address
+// (AddressHost).
 func externalReferrer(r *http.Request) string {
 	ref := r.Referer()
 	if ref == "" {
@@ -430,7 +448,7 @@ func externalReferrer(r *http.Request) string {
 		return ""
 	}
 	host := strings.ToLower(u.Hostname())
-	if host == "" || len(host) > maxReferrerLen {
+	if host == "" || len(host) > maxReferrerLen || AddressHost(host) {
 		return ""
 	}
 	if host == strings.ToLower(hostOnly(r.Host)) {

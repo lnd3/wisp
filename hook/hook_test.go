@@ -667,6 +667,14 @@ func TestExternalReferrer(t *testing.T) {
 		"https://noteshare.example/other":        "", // same host as the request
 		"android-app://com.example":              "",
 		"not a url %%":                           "",
+		// Addresses and localhost name no site (A008).
+		"http://127.0.0.1:8089/download": "",
+		"https://158.174.211.245/":       "",
+		"http://[::1]:3000/":             "",
+		"http://[2001:db8::1]/":          "",
+		"http://localhost:5173/":         "",
+		"http://app.localhost/":          "",
+		"https://1.2.3.4.nip.io/":        "1.2.3.4.nip.io", // a DNS name, kept
 	} {
 		if got := externalReferrer(req(clientIP, firefoxUA, ref)); got != want {
 			t.Errorf("externalReferrer(%q) = %q, want %q", ref, got, want)
