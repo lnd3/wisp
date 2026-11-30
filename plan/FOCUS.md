@@ -62,6 +62,9 @@
 
 ## Next
 
+- **A008, deploy:** IP-address and localhost referrers are dropped in
+  `hook` and at ingest (e986af4). This also stops an IPv6 referrer from
+  rejecting a whole batch. Waiting for the user to deploy wisp to bh2.
 - **Optional (user's call):** a day-by-day chart for one page key
   (hearth's `/active/<platform>`), and middle-truncated bar labels so
   hearth's keys are readable without hovering.
